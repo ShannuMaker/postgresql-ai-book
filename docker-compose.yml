@@ -1,0 +1,12 @@
+services:
+db:
+build: ./recsys/docker # PG17 + pgvector + pgai +TimescaleDB
+ports:
+- "5432:5432"
+environment:
+POSTGRES_DB: ai_db
+POSTGRES_USER: postgres
+# ...
+volumes:
+- ./recsys/docker/init:/docker-entrypoint-initdb.d # seeds schema + data
+- ./recsys:/recsys
